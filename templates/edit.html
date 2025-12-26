@@ -1,0 +1,78 @@
+{% include "header.html" %}
+<p class="flash">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+
+      {% for category, message in messages %}
+        {{ message }}
+      {% endfor %}
+
+    {% endif %}
+    {% endwith %}
+  </p>
+<div class="container mt-1">
+    <section class="title text-start border rounded bg-light px-4 p-1" style="color:black">
+    <form method="post" action="{{ url_for('edit_list', filename=filename) }}" id="edit-form">
+        <div class="d-flex align-items-center gap-3">
+        <h4> Edit {{ filename.strip(".csv") }}</h4>
+        </div>
+
+        <div class="container">
+
+            <button type="button"
+                  class="btn btn-outline-secondary btn-light btn-sm"
+                  id="add-line">
+                  + Add Task
+            </button>
+            <div id="lines-container">
+            {% for line in lines: %}
+                <div class="line-row d-flex w-75 my-1 gap-1">
+                <input type="text" name="lines[]" class="form-control" value="{{ line }}">
+                <button type="button" class="btn btn-danger btn-sm delete-line" >
+                    <img src="/static/svg/trash.svg">
+                </button>
+                </div>
+            {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-light btn-outline-secondary my-2"> 💾 Update </button>
+        </div>
+    </form>
+    </section>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const addBtn = document.getElementById("add-line");
+  const container = document.getElementById("lines-container");
+
+
+  // ADD LINE
+  addBtn.addEventListener("click", function () {
+    const div = document.createElement("div");
+    div.className = "line-row d-flex gap-1 my-1 w-75";
+
+    div.innerHTML = `
+      <input type="text" name="lines[]" class="form-control">
+      <button type="button" class="btn btn-danger btn-sm delete-line">
+      <img src="/static/svg/trash.svg">
+      </button>
+    `;
+
+    // Insert after add button
+    container.prepend(div);
+  });
+
+  // DELETE LINE (event delegation)
+  container.addEventListener("mousedown", (e) => {
+    if (e.target.classList.contains("delete-line")) {
+      e.preventDefault();        // 🚨 CRITICAL
+      e.stopPropagation();       // 🚨 CRITICAL
+      e.target.closest(".line-row").remove();
+    }
+  });
+
+});
+</script>
+{% include "footer.html" %}

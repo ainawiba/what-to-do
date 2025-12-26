@@ -1,0 +1,30 @@
+{% include "header.html" %}
+
+<div class="container mt-1">
+
+    <section class="title text-start border rounded bg-light px-4 p-1" style="color:black">
+      <h4>Todo Lists:</h4>
+    </section>
+
+    <ul class="list-group text-start">
+      {% for file in files %}
+
+        <li class="d-flex list-group-item" >
+            {{ file.strip(".csv") }}
+            <a href="{{ url_for('edit_list',filename=file) }}" class="link-dark text-decoration-none">
+                <img class="mx-2" src="static/svg/pencil.svg">
+            </a>
+            <form method="post" action="{{ url_for('delete_file', filename=file) }}">
+              <button type="submit" class="btn btn-danger btn-sm">
+                <img src="/static/svg/trash.svg">
+              </button>
+            </form>
+
+        </li>
+
+      {% endfor %}
+    </ul>
+</div>
+
+
+{% include "footer.html" %}
